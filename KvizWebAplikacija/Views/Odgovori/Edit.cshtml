@@ -1,0 +1,63 @@
+﻿@model KvizWebAplikacija.Models.Odgovori
+@{
+    ViewData["Title"] = "Edit odgovore";
+    int tip = ViewBag.TipPitanja;
+}
+
+<h1>Edit odgovore</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="IdPitanja" />
+
+    <!-- ABCD -->
+    <div id="abcdOdgovori" style="display:none;">
+        <label>Odgovor A</label>
+        <input asp-for="Odgovor1" class="form-control" />
+        <input type="hidden" asp-for="TacanOdgovor1" value="false" />
+        <input asp-for="TacanOdgovor1" type="checkbox" value="true" /> Tačan
+        <br />
+
+        <label>Odgovor B</label>
+        <input asp-for="Odgovor2" class="form-control" />
+        <input type="hidden" asp-for="TacanOdgovor2" value="false" />
+        <input asp-for="TacanOdgovor2" type="checkbox" value="true" /> Tačan
+        <br />
+
+        <label>Odgovor C</label>
+        <input asp-for="Odgovor3" class="form-control" />
+        <input type="hidden" asp-for="TacanOdgovor3" value="false" />
+        <input asp-for="TacanOdgovor3" type="checkbox" value="true" /> Tačan
+        <br />
+
+        <label>Odgovor D</label>
+        <input asp-for="Odgovor4" class="form-control" />
+        <input type="hidden" asp-for="TacanOdgovor4" value="false" />
+        <input asp-for="TacanOdgovor4" type="checkbox" value="true" /> Tačan
+        <br />
+    </div>
+
+    <!-- Popuni -->
+    <div id="popuniOdgovor" style="display:none;">
+        <label>Tačan odgovor</label>
+        <input asp-for="Odgovor1" class="form-control" />
+        <input asp-for="TacanOdgovor1" type="hidden" value="true" />
+
+        <input asp-for="Odgovor2" type="hidden" />
+        <input asp-for="Odgovor3" type="hidden" />
+        <input asp-for="Odgovor4" type="hidden" />
+
+        <input asp-for="TacanOdgovor2" type="hidden" value="false" />
+        <input asp-for="TacanOdgovor3" type="hidden" value="false" />
+        <input asp-for="TacanOdgovor4" type="hidden" value="false" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Sačuvaj</button>
+</form>
+
+
+<script>
+    const tip = @tip;
+    document.getElementById("abcdOdgovori").style.display = tip === 1 ? "block" : "none";
+    document.getElementById("popuniOdgovor").style.display = tip === 2 ? "block" : "none";
+</script>

@@ -1,0 +1,113 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Admin Dashboard</h2>
+
+    <div class="row">
+
+        <!-- Kategorije -->
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <a asp-controller="Kategorije" asp-action="Index" class="text-decoration-none">
+                <div class="card text-center shadow-sm h-100 admin-card">
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <h5 class="card-title mb-0">Kategorije</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Korisnik -->
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <a asp-controller="Korisnik" asp-action="Index" class="text-decoration-none">
+                <div class="card text-center shadow-sm h-100 admin-card">
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <h5 class="card-title mb-0">Korisnik</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Kviz -->
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <a asp-controller="Kviz" asp-action="Index" class="text-decoration-none">
+                <div class="card text-center shadow-sm h-100 admin-card">
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <h5 class="card-title mb-0">Kviz</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Lokacija -->
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <a asp-controller="Lokacija" asp-action="Index" class="text-decoration-none">
+                <div class="card text-center shadow-sm h-100 admin-card">
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <h5 class="card-title mb-0">Lokacija</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Odgovori -->
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <a asp-controller="Odgovori" asp-action="Index" class="text-decoration-none">
+                <div class="card text-center shadow-sm h-100 admin-card">
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <h5 class="card-title mb-0">Odgovori</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Pitanja -->
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <a asp-controller="Pitanja" asp-action="Index" class="text-decoration-none">
+                <div class="card text-center shadow-sm h-100 admin-card">
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <h5 class="card-title mb-0">Pitanja</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- TipPitanja -->
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <a asp-controller="TipPitanja" asp-action="Index" class="text-decoration-none">
+                <div class="card text-center shadow-sm h-100 admin-card">
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <h5 class="card-title mb-0">Tip Pitanja</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Uloga -->
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <a asp-controller="Uloga" asp-action="Index" class="text-decoration-none">
+                <div class="card text-center shadow-sm h-100 admin-card">
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <h5 class="card-title mb-0">Uloga</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .admin-card {
+        height: 130px;
+        border-radius: 15px;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+        .admin-card:hover {
+            transform: scale(1.05);
+            background-color: #f8f9fa;
+        }
+</style>

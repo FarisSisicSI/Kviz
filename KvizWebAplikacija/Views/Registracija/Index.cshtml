@@ -1,0 +1,55 @@
+﻿@model KvizWebAplikacija.Models.Korisnik
+
+@{
+    ViewData["Title"] = "Registracija";
+}
+
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <form asp-action="Index" method="post" class="w-100 d-flex justify-content-center">
+        <div class="card text-dark"
+             style="border-radius: 1rem; width: 620px; max-width: 95%;">
+
+            <div class="card-body px-5 py-4 d-flex flex-column align-items-center text-center">
+
+                <h2 class="fw-bold mb-2 text-uppercase">Registracija</h2>
+                <p class="text-muted mb-3">Molimo unesite podatke!</p>
+
+                <div class="w-100 mt-3">
+                    <label class="form-label">Ime</label>
+                    <input asp-for="Ime" class="form-control form-control-lg text-center" />
+                </div>
+
+                <div class="w-100 mt-3">
+                    <label class="form-label">Prezime</label>
+                    <input asp-for="Prezime" class="form-control form-control-lg text-center" />
+                </div>
+
+                <div class="w-100 mt-3">
+                    <label class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control form-control-lg text-center" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="w-100 mt-3">
+                    <label class="form-label">Lozinka</label>
+                    <input asp-for="Lozinka"
+                           type="password"
+                           class="form-control form-control-lg text-center" />
+                    <span class="text-danger">@Html.ValidationMessage("Lozinka")</span>
+                </div>
+
+                <div class="w-100 mt-3">
+                    <label class="form-label">Potvrdite lozinku</label>
+                    <input name="potvrdaLozinke"
+                           type="password"
+                           class="form-control form-control-lg text-center" />
+                </div>
+
+                <button class="btn btn-primary btn-lg px-5 mt-4">
+                    Registracija
+                </button>
+
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,49 @@
+﻿@model KvizWebAplikacija.Models.Odgovori
+@{
+    ViewData["Title"] = "Edit ABCD odgovore";
+}
+
+<h1>Edit ABCD odgovore</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="IdPitanja" />
+
+    <div class="mb-3">
+        <label class="form-label">Odgovor A</label>
+        <input asp-for="Odgovor1" class="form-control" />
+        <div class="form-check mt-1">
+            <input asp-for="TacanOdgovor1" class="form-check-input" type="checkbox" value="true" />
+            <label class="form-check-label">Tačan</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Odgovor B</label>
+        <input asp-for="Odgovor2" class="form-control" />
+        <div class="form-check mt-1">
+            <input asp-for="TacanOdgovor2" class="form-check-input" type="checkbox" value="true" />
+            <label class="form-check-label">Tačan</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Odgovor C</label>
+        <input asp-for="Odgovor3" class="form-control" />
+        <div class="form-check mt-1">
+            <input asp-for="TacanOdgovor3" class="form-check-input" type="checkbox" value="true" />
+            <label class="form-check-label">Tačan</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Odgovor D</label>
+        <input asp-for="Odgovor4" class="form-control" />
+        <div class="form-check mt-1">
+            <input asp-for="TacanOdgovor4" class="form-check-input" type="checkbox" value="true" />
+            <label class="form-check-label">Tačan</label>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Sačuvaj</button>
+</form>

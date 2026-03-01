@@ -1,0 +1,19 @@
+﻿@model KvizWebAplikacija.Models.Odgovori
+@{
+    ViewData["Title"] = "Edit Popuni odgovore";
+}
+
+<h1>Edit Popuni odgovore</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="IdPitanja" />
+
+    <div class="mb-3">
+        <label class="form-label">Tačan odgovor</label>
+        <input asp-for="Odgovor1" class="form-control" />
+        <input asp-for="TacanOdgovor1" type="hidden" value="true" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Sačuvaj</button>
+</form>

@@ -1,0 +1,50 @@
+﻿@model List<KvizWebAplikacija.Models.Kviz>
+@{
+    ViewData["Title"] = ViewData["Title"];
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4"> @ViewBag.NazivKategorije - Odaberite kviz</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-warning text-center">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="row">
+        @foreach (var k in Model)
+        {
+            <div class="col-md-3 col-sm-6 mb-4">
+                <a asp-controller="Kviz"
+                   asp-action="Start"
+                   asp-route-idKviz="@k.Id"
+                   class="text-decoration-none">
+
+                    <div class="card text-center shadow-sm h-100 quiz-card">
+                        <div class="card-body d-flex align-items-center justify-content-center">
+                            <h5 class="card-title mb-0">
+                                Kviz Rb. @k.Id
+                            </h5>
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .quiz-card {
+        height: 120px;
+        transition: 0.3s;
+        border-radius: 12px;
+    }
+
+        .quiz-card:hover {
+            transform: scale(1.05);
+            background-color: #f8f9fa;
+        }
+</style>

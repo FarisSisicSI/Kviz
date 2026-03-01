@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Prijava";
+}
+
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card text-dark"
+         style="border-radius: 1rem; width: 520px; max-width: 95%;">
+
+        <div class="card-body px-5 py-4 d-flex flex-column align-items-center text-center">
+
+            <h2 class="fw-bold mb-2 text-uppercase">Prijava</h2>
+            <p class="text-muted mb-3">
+                Molimo vas da unesete podatke da se možete prijaviti!
+            </p>
+
+            <form method="post"
+                  asp-controller="Prijava"
+                  asp-action="Index"
+                  class="w-100 d-flex flex-column align-items-center">
+
+                <div class="mt-3 w-100">
+                    <label class="form-label">Email</label>
+                    <input type="email"
+                           name="email"
+                           class="form-control form-control-lg text-center"
+                           required />
+                </div>
+
+                <div class="mt-3 w-100">
+                    <label class="form-label">Lozinka</label>
+                    <input type="password"
+                           name="lozinka"
+                           class="form-control form-control-lg text-center"
+                           required />
+                </div>
+
+                @if (ViewBag.Greska != null)
+                {
+                    <p class="text-danger mt-2">@ViewBag.Greska</p>
+                }
+
+                <button class="btn btn-primary btn-lg px-5 mt-3">
+                    Prijava
+                </button>
+
+            </form>
+
+            <div class="mt-3">
+                <p class="mb-0">
+                    Nemate račun?
+                    <a href="/Registracija/Index" class="text-primary fw-bold">
+                        Registracija
+                    </a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>

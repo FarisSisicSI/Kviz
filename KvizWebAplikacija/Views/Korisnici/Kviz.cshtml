@@ -1,0 +1,296 @@
+﻿@model List<KvizWebAplikacija.Models.Pitanja>
+@{
+    var odgovori = (List<KvizWebAplikacija.Models.Odgovori>)ViewBag.Odgovori;
+}
+@{
+    ViewData["Title"] = "Kviz";
+}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+
+    .quiz-container {
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .quiz-question {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    .answers-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .answer-btn {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #bbb;
+        background: #f7f7f7;
+        border-radius: 6px;
+        font-size: 17px;
+        cursor: pointer;
+        text-align: left;
+        transition: 0.2s ease;
+    }
+
+        .answer-btn:hover {
+            background: #eaeaea;
+        }
+
+        .answer-btn.correct {
+            background-color: #4CAF50 !important;
+            color: white;
+            border-color: #4CAF50;
+        }
+
+        .answer-btn.wrong {
+            background-color: #f44336 !important;
+            color: white;
+            border-color: #f44336;
+        }
+
+        .answer-btn:disabled {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+    #timer {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    #end-screen {
+        display: none;
+        text-align: center;
+        margin-top: 50px;
+        font-size: 24px;
+        font-weight: bold;
+        position: relative;
+    }
+
+    #medal {
+        width: 150px;
+        margin: 20px auto;
+        display: block;
+        animation: bounce 1s infinite alternate;
+    }
+
+    @@keyframes bounce {
+        from {
+            transform: translateY(0);
+        }
+
+        to {
+            transform: translateY(-20px);
+        }
+    }
+
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background-color: red;
+        top: 0;
+        left: 0;
+        opacity: 0.7;
+        pointer-events: none;
+        animation: fall 3s linear infinite;
+        z-index: 9999;
+    }
+
+    @@keyframes fall {
+        0% {
+            transform: translateY(0) rotate(0deg);
+        }
+
+        100% {
+            transform: translateY(100vh) rotate(360deg);
+        }
+    }
+</style>
+
+<div class="quiz-container">
+    <div id="quiz-content">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var p = Model[i];
+            var o = odgovori.FirstOrDefault(x => x.IdPitanja == p.Id);
+            <div class="question-block" style="display:@(i == 0 ? "block" : "none")" data-idpitanja="@p.Id">
+                <div class="quiz-question">@p.TekstPitanja</div>
+
+                @if (!string.IsNullOrEmpty(p.SlikaPitanja))
+                {
+                    <div class="question-right" style="flex:0 0 250px; display:flex; justify-content:center; align-items:center;">
+                        <img src="@p.SlikaPitanja" alt="Slika pitanja" style="width:100%; max-width:250px; border-radius:8px; object-fit:contain;" />
+                    </div>
+                }
+
+                <div id="timer">10</div>
+                <div class="answers-grid">
+                    @if (o != null)
+                    {
+                        @for (int j = 1; j <= 4; j++)
+                        {
+                            var odgovorText = j == 1 ? o.Odgovor1 : j == 2 ? o.Odgovor2 : j == 3 ? o.Odgovor3 : o.Odgovor4;
+                            <button class="answer-btn" data-index="@i" data-idpitanja="@p.Id" data-odgovorindex="@j" data-odgovor="@odgovorText">
+                                @odgovorText
+                            </button>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <div id="end-screen">
+        <img id="medal" src="@Url.Content("~/images/medal.png")" alt="Medalja" />
+        <div id="message"></div>
+        <div id="score"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+    const questions = document.querySelectorAll(".question-block");
+    const odgovoriList = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(odgovori));
+    let tacniOdgovori = 0;
+    let timerInterval;
+
+    function startTimer(seconds, currentQuestion, index){
+        let timerDiv = currentQuestion.querySelector("#timer");
+        let timeLeft = seconds;
+        timerDiv.innerText = timeLeft;
+        timerInterval = setInterval(()=>{
+            timeLeft--;
+            timerDiv.innerText = timeLeft;
+            if(timeLeft <= 0){
+                clearInterval(timerInterval);
+                sendAnswer(currentQuestion,index,"Isteklo vrijeme",0,true);
+            }
+        },1000);
+    }
+
+    function getCorrectAnswer(idPitanja){
+        const o = odgovoriList.find(x=>x.IdPitanja==idPitanja);
+        if(!o) return "";
+        if(o.TacanOdgovor1) return o.Odgovor1;
+        if(o.TacanOdgovor2) return o.Odgovor2;
+        if(o.TacanOdgovor3) return o.Odgovor3;
+        if(o.TacanOdgovor4) return o.Odgovor4;
+        return "";
+    }
+
+    function sendAnswer(currentQuestion,index,odgovor,odgovorIndex,timeout=false){
+        clearInterval(timerInterval);
+        const buttons = currentQuestion.querySelectorAll(".answer-btn");
+        const idPitanja = currentQuestion.dataset.idpitanja;
+
+        fetch('/Kviz/SpasiOdgovor',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({IdPitanja:idPitanja,OdabraniOdgovor:odgovor,OdgovorIndex:timeout?0:odgovorIndex})
+        })
+        .then(res=>res.json())
+        .then(data=>{
+            const correctAnswer = getCorrectAnswer(idPitanja);
+            buttons.forEach(btn=>{
+                const btnOdgovor = btn.dataset.odgovor;
+                if(btnOdgovor === odgovor && data.tacan) btn.classList.add("correct");
+                if(btnOdgovor === odgovor && !data.tacan) btn.classList.add("wrong");
+                if(!data.tacan && btnOdgovor === correctAnswer) btn.classList.add("correct");
+                btn.disabled = true;
+            });
+
+            if(data.tacan) tacniOdgovori++;
+
+            setTimeout(()=>{
+                currentQuestion.style.display = "none";
+                const nextQuestion = questions[index+1];
+                if(nextQuestion){
+                    nextQuestion.style.display = "block";
+                    startTimer(10,nextQuestion,index+1);
+                } else showResult();
+            },1500);
+        })
+        .catch(err=>{
+            console.error(err);
+            currentQuestion.style.display = "none";
+            const nextQuestion = questions[index+1];
+            if(nextQuestion){
+                nextQuestion.style.display = "block";
+                startTimer(10,nextQuestion,index+1);
+            } else showResult();
+        });
+    }
+
+    function showResult(){
+        document.getElementById("quiz-content").style.display = "none";
+        document.getElementById("end-screen").style.display = "block";
+
+        const medalImg = document.getElementById("medal");
+        let message = "";
+        const procent = Math.round((tacniOdgovori / questions.length) * 100);
+
+        if(procent <= 50){
+            message = "Loše 😐";
+            medalImg.src = "@Url.Content("~/images/medal_bronze.png")";
+        } else if(procent <= 80){
+            message = "Prosječno 🙂";
+            medalImg.src = "@Url.Content("~/images/medal_silver.png")";
+        } else {
+            message = "Odlično 🎉";
+            medalImg.src = "@Url.Content("~/images/medal_gold.png")";
+        }
+
+        document.getElementById("message").innerText = message;
+        document.getElementById("score").innerText = `Tačnih odgovora: ${tacniOdgovori} od ${questions.length}`;
+
+        startConfetti();
+    }
+
+    document.querySelectorAll(".answer-btn").forEach(btn=>{
+        btn.addEventListener("click",function(){
+            if(this.disabled) return;
+            clearInterval(timerInterval);
+            let index = parseInt(this.dataset.index);
+            let odgovor = this.dataset.odgovor;
+            let odgovorIndex = this.dataset.odgovorindex;
+            let currentQuestion = questions[index];
+            sendAnswer(currentQuestion,index,odgovor,odgovorIndex);
+        });
+    });
+
+    if(questions.length>0) startTimer(10,questions[0],0);
+
+    window.addEventListener("beforeunload",function(e){
+        if(questions.length>0){
+            fetch('/Kviz/ZavrsiPrijeVremena',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({})});
+        }
+    });
+
+    function startConfetti(){
+        for(let i=0;i<100;i++){
+            const confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            confetti.style.backgroundColor = `hsl(${Math.random()*360},70%,50%)`;
+            confetti.style.left = Math.random()*window.innerWidth+"px";
+            confetti.style.animationDuration = (2+Math.random()*2)+"s";
+            confetti.style.width = (5+Math.random()*10)+"px";
+            confetti.style.height = (5+Math.random()*10)+"px";
+            document.body.appendChild(confetti);
+            setTimeout(()=>{ confetti.remove(); },4000);
+        }
+    }
+</script>

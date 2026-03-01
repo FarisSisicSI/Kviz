@@ -1,0 +1,65 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Rang lista";
+    var kategorije = ViewBag.Kategorije as List<KvizWebAplikacija.Models.Kategorije>;
+    int? selectedKategorija = ViewBag.SelectedKategorija as int?;
+    int index = 0; 
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg mx-auto" style="border-radius:1.5rem; width:100%;">
+        <div class="card-body px-5 py-4">
+
+            <h3 class="fw-bold text-uppercase text-center mb-3">Rang lista</h3>
+
+            <form asp-action="RangLista" method="get" class="mb-4 text-center">
+                <select name="IdKategorija" class="form-select d-inline-block w-auto">
+                    <option value="">Sve kvizove</option>
+                    @foreach (var k in kategorije)
+                    {
+                        if (selectedKategorija == k.Id)
+                        {
+                            <option value="@k.Id" selected="selected">@k.Naziv</option>
+                        }
+                        else
+                        {
+                            <option value="@k.Id">@k.Naziv</option>
+                        }
+                    }
+                </select>
+                <button type="submit" class="btn btn-primary ms-2">Prikaži</button>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-borderless table-hover align-middle mb-0" style="border-radius:12px; overflow:hidden;">
+                    <thead class="border-bottom">
+                        <tr class="text-muted small text-uppercase">
+                            <th>#</th>
+                            <th>Ime</th>
+                            <th>Prezime</th>
+                            <th>Bodovi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.OrderByDescending(x => x.UkupnoBodova))
+                        {
+                            index++;
+                            string rangPrikaz = index == 1 ? "🥇" :
+                            index == 2 ? "🥈" :
+                            index == 3 ? "🥉" :
+                            index.ToString(); 
+                                              <tr>
+                                                  <td>@rangPrikaz</td>  
+                                                  <td>@item.Ime</td>
+                                                  <td>@item.Prezime</td>
+                                                  <td>@item.UkupnoBodova</td>
+                                              </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,77 @@
+﻿@model IEnumerable<KvizWebAplikacija.Models.Pitanja>
+
+@{
+    ViewData["Title"] = "Pitanja";
+}
+
+<style>
+    .table-rounded {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card shadow-lg mx-auto"
+         style="border-radius: 1.5rem; width: 100%;">
+
+        <div class="card-body px-5 py-4">
+
+            <h3 class="fw-bold text-uppercase text-center mb-1">
+                Pitanja
+            </h3>
+            <p class="text-muted text-center mb-4 small">
+                Upravljanje pitanjima kvizova
+            </p>
+
+            <div class="d-flex justify-content-end mb-3">
+                <a asp-action="Create" class="btn btn-success btn-sm px-3">
+                    + Novo pitanje
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-borderless table-hover align-middle mb-0 table-rounded">
+                    <thead class="border-bottom">
+                        <tr class="text-muted small text-uppercase">
+                            <th>Tip pitanja</th>
+                            <th>Kategorija</th>
+                            <th>Rb. kviza</th>
+                            <th>Tekst pitanja</th>
+                            <th>Bodovi</th>
+                            <th class="text-end">Radnje</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-medium">@ViewBag.TipPitanja[item.IdTipPitanja]</td>
+                                <td>@ViewBag.Kategorije[item.IdKategorija]</td>
+                                <td>@item.IdKviz</td>
+                                <td>@item.TekstPitanja</td>
+                                <td>@item.Bodovi</td>
+                                <td class="text-end">
+                                    <a asp-action="Edit" asp-route-id="@item.Id"
+                                       class="btn btn-outline-primary btn-sm me-1">
+                                        Edit
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.Id"
+                                       class="btn btn-outline-secondary btn-sm me-1">
+                                        Details
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id"
+                                       class="btn btn-outline-danger btn-sm">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

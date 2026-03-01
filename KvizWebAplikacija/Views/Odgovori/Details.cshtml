@@ -1,0 +1,72 @@
+﻿@model KvizWebAplikacija.Models.Odgovori
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Odgovori</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.IdPitanja)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.IdPitanja)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Odgovor1)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Odgovor1)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Odgovor2)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Odgovor2)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Odgovor3)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Odgovor3)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Odgovor4)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Odgovor4)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.TacanOdgovor1)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.TacanOdgovor1)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.TacanOdgovor2)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.TacanOdgovor2)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.TacanOdgovor3)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.TacanOdgovor3)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.TacanOdgovor4)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.TacanOdgovor4)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

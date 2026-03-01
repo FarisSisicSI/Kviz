@@ -1,0 +1,128 @@
+﻿@model IEnumerable<KvizWebAplikacija.Models.Odgovori>
+
+@{
+    ViewData["Title"] = "Odgovori";
+}
+
+<style>
+    .table-rounded {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    
+
+</style>
+
+<div class="container mt-5">
+    <div class="card shadow-lg mx-auto"
+         style="border-radius: 1.5rem; width: 100%;">
+
+        <div class="card-body px-5 py-4">
+
+            <h3 class="fw-bold text-uppercase text-center mb-1">
+                Odgovori
+            </h3>
+            <p class="text-muted text-center mb-4 small">
+                Upravljanje odgovorima na pitanja
+            </p>
+
+
+            <div class="table-responsive">
+                <table class="table table-borderless table-hover align-middle mb-0 table-rounded">
+                    <thead class="border-bottom">
+                        <tr class="text-muted small text-uppercase">
+                            <th>Pitanje</th>
+                            <th>Odgovor 1</th>
+                            <th>Odgovor 2</th>
+                            <th>Odgovor 3</th>
+                            <th>Odgovor 4</th>
+                            <th>T1</th>
+                            <th>T2</th>
+                            <th>T3</th>
+                            <th>T4</th>
+                            <th class="text-end">Radnje</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-medium">
+                                    @ViewBag.Pitanja[item.IdPitanja]
+                                </td>
+                                <td>@item.Odgovor1</td>
+                                <td>@item.Odgovor2</td>
+                                <td>@item.Odgovor3</td>
+                                <td>@item.Odgovor4</td>
+
+                                <td class="text-center">
+                                    @if (item.TacanOdgovor1)
+                                    {
+                                        <span class="badge bg-success">✔</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">✖</span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+                                    @if (item.TacanOdgovor2)
+                                    {
+                                        <span class="badge bg-success">✔</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">✖</span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+                                    @if (item.TacanOdgovor3)
+                                    {
+                                        <span class="badge bg-success">✔</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">✖</span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+                                    @if (item.TacanOdgovor4)
+                                    {
+                                        <span class="badge bg-success">✔</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">✖</span>
+                                    }
+                                </td>
+
+
+
+                                <td class="text-end">
+                                    <a asp-action="Edit" asp-route-id="@item.Id"
+                                       class="btn btn-outline-primary btn-sm me-1">
+                                        Edit
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.Id"
+                                       class="btn btn-outline-secondary btn-sm me-1">
+                                        Details
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id"
+                                       class="btn btn-outline-danger btn-sm">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

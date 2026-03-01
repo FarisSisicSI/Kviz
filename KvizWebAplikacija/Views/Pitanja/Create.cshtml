@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Dodaj pitanje";
+}
+
+<h2>Dodaj pitanje</h2>
+
+<form asp-action="CreateFull" method="post" enctype="multipart/form-data">
+
+    <div class="form-group">
+        <label>Pitanje</label>
+        <input type="text" name="TekstPitanja" class="form-control" required />
+    </div>
+
+    <div class="form-group">
+        <label>Tip pitanja</label>
+        <select id="tipPitanja" name="TipPitanja" class="form-control">
+            @foreach (var t in ViewBag.Tipovi)
+            {
+                <option value="@t.Id" style="color:black">@t.NazivTipa</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Kategorija</label>
+        <select name="IdKategorija" class="form-control" required>
+            
+            @foreach (var k in ViewBag.Kategorije)
+            {
+                <option value="@k.Id" style="color:black">@k.Naziv</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Kviz</label>
+        <select name="IdKviz" class="form-control" required>
+            @foreach (var kv in ViewBag.Kvizovi)
+            {
+                <option value="@kv.Id" style="color:black">
+                    Kviz @kv.Id - @kv.DatumKreiranja.ToShortDateString()
+                </option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Slika (opcionalno)</label>
+        <input type="file" name="SlikaPitanja" class="form-control" accept="image/*" />
+    </div>
+    <div class="form-group">
+        <label>Bodovi</label>
+        <input type="number" name="Bodovi" class="form-control" required />
+    </div>
+
+    <hr />
+
+    <div id="abcdOdgovori" style="display:none;">
+        <h4>Odgovori (ABCD)</h4>
+        <input type="text" name="OdgovorA" class="form-control" placeholder="Odgovor A" />
+        <input type="checkbox" name="TacanOdgovor1" /> Tačan
+
+        <input type="text" name="OdgovorB" class="form-control" placeholder="Odgovor B" />
+        <input type="checkbox" name="TacanOdgovor2" /> Tačan
+
+        <input type="text" name="OdgovorC" class="form-control" placeholder="Odgovor C" />
+        <input type="checkbox" name="TacanOdgovor3" /> Tačan
+
+        <input type="text" name="OdgovorD" class="form-control" placeholder="Odgovor D" />
+        <input type="checkbox" name="TacanOdgovor4" /> Tačan
+    </div>
+
+    <div id="popuniOdgovor" style="display:none;">
+        <h4>Odgovor</h4>
+        <input type="text" name="Odgovor" class="form-control" placeholder="Unesite tačan odgovor" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Sačuvaj</button>
+</form>
+
+<script>
+    const tip = document.getElementById("tipPitanja");
+    const abcd = document.getElementById("abcdOdgovori");
+    const popuni = document.getElementById("popuniOdgovor");
+
+    function updateOdgovori() {
+        if (tip.value == "1") {
+            abcd.style.display = "block";
+            popuni.style.display = "none";
+        } else {
+            abcd.style.display = "none";
+            popuni.style.display = "block";
+        }
+    }
+
+    tip.addEventListener("change", updateOdgovori);
+    updateOdgovori(); 
+</script>
